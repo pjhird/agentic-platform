@@ -1,0 +1,40 @@
+# Manual deploy with GitHub OIDC: no long-lived AWS keys anywhere.
+# One-time setup is in docs/runbooks/deploy.md (IAM OIDC provider, role, CDK bootstrap,
+# repository variables AWS_DEPLOY_ROLE_ARN and AWS_REGION).
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: Stage to deploy
+        type: choice
+        options: [dev, prod]
+        default: dev
+
+permissions:
+  contents: read
+  id-token: write # lets the job request an OIDC token for AWS
+
+concurrency:
+  group: deploy-${{ inputs.stage }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.stage }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g aws-cdk@2
+      - run: uv sync --all-packages --locked
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'us-east-1' }}
+      - name: cdk deploy
+        working-directory: infra
+        run: cdk deploy --all --require-approval never -c stage=${{ inputs.stage }}

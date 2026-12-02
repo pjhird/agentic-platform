@@ -1,0 +1,21 @@
+# Glossary
+
+- **Agent**: a model running in a loop, choosing which tools to call until a goal is met.
+- **Workflow**: a fixed sequence of model calls; code, not the model, decides the steps.
+- **Tool**: a function the model can ask us to run, described by a name, description and JSON schema.
+- **Tool use / tool result**: the model's request to run a tool, and our reply with the output.
+- **Autonomy level**: how much an agent may do without human approval (assisted, semi-autonomous, autonomous).
+- **Risk level**: per-tool label (read, write, external) that drives approvals.
+- **Human in the loop (HITL)**: a person approves or corrects actions during a run.
+- **Orchestrator-workers**: a lead agent splits a job and delegates parts to worker agents.
+- **Stop reason**: why the model stopped: `end_turn`, `tool_use`, `max_tokens`, `refusal`, `pause_turn`.
+- **Effort**: request setting trading thoroughness for tokens (`low` … `max`).
+- **Adaptive thinking**: the model decides how much to reason before answering.
+- **Prompt caching**: reusing an unchanged request prefix (system prompt, tools) to cut cost and latency.
+- **Context window**: everything the model can see in one request.
+- **Eval**: a fixed set of inputs plus grading, run to measure quality before and after changes.
+- **Guardrail**: any mechanism that bounds what an agent can do or say.
+- **Bedrock**: AWS's managed service for foundation models, including Claude.
+- **CDK**: AWS Cloud Development Kit, infrastructure defined in code and deployed via CloudFormation.
+- **OIDC (GitHub → AWS)**: GitHub Actions gets short-lived AWS credentials without stored keys.
+- **ADR**: Architecture Decision Record, a short document recording one significant decision.

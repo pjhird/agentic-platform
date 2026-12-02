@@ -1,0 +1,13 @@
+[project]
+name = "agentic-core"
+version = "0.1.0"
+description = "Agent core: tools, the agent loop, autonomy levels and workflow patterns"
+requires-python = ">=3.12"
+dependencies = ["anthropic[bedrock]>=2.16"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentic_core"]

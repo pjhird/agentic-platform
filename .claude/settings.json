@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv run pytest:*)",
+      "Bash(uv run ruff:*)",
+      "Bash(uv sync:*)",
+      "Bash(cdk synth:*)",
+      "Bash(npm run web:build)",
+      "Bash(npm ci)"
+    ],
+    "deny": [
+      "Bash(cdk deploy:*)",
+      "Bash(cdk destroy:*)",
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  }
+}

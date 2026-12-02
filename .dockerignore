@@ -1,0 +1,10 @@
+.git
+.venv
+**/node_modules
+**/cdk.out
+**/__pycache__
+apps/web
+docs
+infra
+.github
+.claude
