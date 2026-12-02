@@ -16,7 +16,7 @@ docs/       Architecture, decisions (ADRs), concepts, runbooks, roadmap
 .claude/    Skills and settings for working on this repo with Claude Code
 ```
 
-**Start with [docs/architecture.md](docs/architecture.md)** for the ten foundational decisions,
+**Start with [VISION.md](VISION.md) and [ARCHITECTURE.md](ARCHITECTURE.md)** for the ten foundational decisions,
 then [docs/roadmap.md](docs/roadmap.md) for what's built and what's next.
 
 ## Quick start

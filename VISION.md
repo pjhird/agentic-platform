@@ -29,8 +29,8 @@ This isn't "set a prompt and hope." Every agent run:
 ## Evolution
 
 This document is **not set in stone**. As we build:
-- Working patterns get documented in `DECISIONS.md`
-- Experiments live in `EXPERIMENTS.md`
+- Working patterns get documented in [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`docs/adr/`](docs/adr/)
+- Experiments and next steps live in [`docs/roadmap.md`](docs/roadmap.md)
 - Lessons become ADRs
 - Architecture evolves, not by committee, but by **what actually works**
 

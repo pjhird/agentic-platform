@@ -11,7 +11,8 @@ patterns, a FastAPI service on Lambda, a React front end, and CDK infrastructure
 | `apps/api/` | FastAPI service (`/runs`), runs on Lambda via Mangum; `Dockerfile` builds the image |
 | `apps/web/` | Vite + React + TypeScript front end |
 | `infra/` | AWS CDK app (Python). `DataStack` (stateful) + `ApiStack` (compute), stage via `-c stage=`; cdk-nag on every synth |
-| `docs/` | `architecture.md` (the ten decisions), ADRs, concepts, runbooks, roadmap |
+| `VISION.md`, `ARCHITECTURE.md` | What we're building and the ten foundational decisions |
+| `docs/` | ADRs, concepts, runbooks, roadmap |
 | `.claude/skills/` | Repeatable procedures: add-tool, add-agent, add-aws-resource, write-adr, verify |
 
 ## Commands
@@ -36,6 +37,6 @@ patterns, a FastAPI service on Lambda, a React front end, and CDK infrastructure
 - New behaviour needs a test with `FakeClient`; new infra needs a `Template` assertion test.
 - IAM is least-privilege; data stores are `RETAIN` in prod, `DESTROY` elsewhere.
 - No secrets in code, env files in git, or CDK context. Deploys use GitHub OIDC.
-- Follow `docs/architecture.md`; significant new decisions get an ADR in `docs/adr/` (write-adr skill).
+- Follow `VISION.md` and `ARCHITECTURE.md`; significant new decisions get an ADR in `docs/adr/` (write-adr skill).
 - Every run's token usage and cost must stay recorded (`RunResult.usage`); keep prices in `usage.py`.
 - Before finishing any change, run the verify skill.

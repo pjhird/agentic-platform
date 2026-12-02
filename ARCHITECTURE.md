@@ -4,18 +4,18 @@ The principle behind all ten choices: **pick the simplest managed service that's
 
 ## Decisions at a Glance
 
-| # | Decision | Choice | Revisit When |
-|---|---|---|---|
-| 1 | Region | **Single region, us-east-1**, built so a second region is a config change | A customer requires short recovery time, EU data residency, or quota ceilings |
-| 2 | Compute | **Hybrid: Lambda for short steps, Fargate for heavy or untrusted jobs** | Bedrock AgentCore Runtime or Lambda durable functions prove simpler |
-| 3 | State | **DynamoDB + S3 now; Aurora PostgreSQL + pgvector later** | Agents need to recall facts by meaning, or you need SQL reporting |
-| 4 | Orchestration | **Step Functions for workflows; SQS for buffering; EventBridge for routing** | SQS when intake is bursty or quotas bite; EventBridge with 3+ consumers |
-| 5 | Code Host | **GitHub only, as a GitHub App**, behind a `CodeHost` interface | A paying customer needs GitLab or Bitbucket |
-| 6 | Secrets | **IAM roles first; Secrets Manager for real secrets; Parameter Store for config** | Thousands of per-tenant tokens (move to KMS-encrypted DynamoDB) |
-| 7 | External API | **Thin asynchronous REST API (202 + polling or callbacks)** over event-driven core | The web app needs live streaming (add WebSockets or AppSync) |
-| 8 | Monitoring | **CloudWatch + OpenTelemetry + one LLM trace viewer** | The team grows enough to justify Datadog or New Relic |
-| 9 | IaC | **AWS CDK in Python** (CloudFormation underneath) | Truly multi-cloud, or a Terraform-first platform team |
-| 10 | Local Dev | **Layers: local Python → personal AWS sandbox stacks → CI**; no full local emulation | Rarely: these layers scale to a team |
+| # | Decision | Choice | Revisit When | ADR |
+|---|---|---|---|---|
+| 1 | Region | **Single region, us-east-1**, built so a second region is a config change | A customer requires short recovery time, EU data residency, or quota ceilings | [0005](docs/adr/0005-single-region-multi-region-ready.md) |
+| 2 | Compute | **Hybrid: Lambda for short steps, Fargate for heavy or untrusted jobs** | Bedrock AgentCore Runtime or Lambda durable functions prove simpler | [0006](docs/adr/0006-hybrid-compute.md) |
+| 3 | State | **DynamoDB + S3 now; Aurora PostgreSQL + pgvector later** | Agents need to recall facts by meaning, or you need SQL reporting | [0007](docs/adr/0007-state-and-memory.md) |
+| 4 | Orchestration | **Step Functions for workflows; SQS for buffering; EventBridge for routing** | SQS when intake is bursty or quotas bite; EventBridge with 3+ consumers | [0008](docs/adr/0008-orchestration.md) |
+| 5 | Code Host | **GitHub only, as a GitHub App**, behind a `CodeHost` interface | A paying customer needs GitLab or Bitbucket | [0009](docs/adr/0009-github-app-integration.md) |
+| 6 | Secrets | **IAM roles first; Secrets Manager for real secrets; Parameter Store for config** | Thousands of per-tenant tokens (move to KMS-encrypted DynamoDB) | [0010](docs/adr/0010-secrets.md) |
+| 7 | External API | **Thin asynchronous REST API (202 + polling or callbacks)** over event-driven core | The web app needs live streaming (add WebSockets or AppSync) | [0011](docs/adr/0011-external-api.md) |
+| 8 | Monitoring | **CloudWatch + OpenTelemetry + one LLM trace viewer** | The team grows enough to justify Datadog or New Relic | [0012](docs/adr/0012-observability.md) |
+| 9 | IaC | **AWS CDK in Python** (CloudFormation underneath) | Truly multi-cloud, or a Terraform-first platform team | [0013](docs/adr/0013-cdk-python.md) |
+| 10 | Local Dev | **Layers: local Python → personal AWS sandbox stacks → CI**; no full local emulation | Rarely: these layers scale to a team | [0014](docs/adr/0014-local-development.md) |
 
 ---
 
@@ -265,10 +265,29 @@ Everything else can start simple and grow.
 
 ---
 
+## What Exists Today
+
+| Piece | Status |
+|---|---|
+| Agent loop, tools with risk levels, three autonomy levels, workflow + orchestrator patterns | ✅ `agents/` |
+| Token usage and estimated cost on every run | ✅ `agents/src/agentic_core/usage.py`, returned by the API |
+| FastAPI on Lambda (container image), synchronous `/runs` | ✅ `apps/api/` |
+| React front end | ✅ `apps/web/` |
+| `DataStack` (runs table, protected in prod) + `ApiStack` (Lambda, IAM function URL) | ✅ `infra/` |
+| cdk-nag AWS Solutions rules on every synth and in tests; recommended CDK feature flags | ✅ |
+| CI: lint, tests, `cdk synth`, Lambda image build, web build; OIDC deploy workflow | ✅ `.github/workflows/` |
+| ADRs 0001–0014 | ✅ `docs/adr/` |
+| Everything else in the reference architecture | Planned: [docs/roadmap.md](docs/roadmap.md) |
+
+---
+
 ## Next Steps
 
-1. **Phase 1 docs:** ADRs 0005–0014 for each of the 10 decisions
-2. **Core framework:** Agent loop, skill registry, memory manager interface, approval workflow
-3. **Skills library:** Reusable patterns (code-analysis, document-parsing, security-scanning, data-validation)
-4. **First agent:** Code-reviewer with durable step, approval gate, cost tracking
-5. **AWS IaC:** CDK stacks for Lambda, Step Functions, DynamoDB, EventBridge, monitoring
+Tracked as a checklist in [docs/roadmap.md](docs/roadmap.md). Phase 1 starts with:
+
+1. **Durable step:** refactor the loop into `step(state) -> state` with state in DynamoDB
+2. **Approval workflow:** Step Functions Standard with task-token approvals and per-error retries
+3. **Memory interface:** single-table run state now; `MemoryStore` interface for semantic memory
+4. **Skills library:** reusable tools and patterns (code analysis, document parsing, security
+   scanning, data validation)
+5. **First agent:** code reviewer with a durable step, approval gate and cost tracking

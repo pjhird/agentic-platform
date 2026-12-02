@@ -1,7 +1,7 @@
 # agentic-platform docs
 
-**Building or reviewing the platform? Start with [architecture.md](architecture.md)** (the ten
-foundational decisions) and [roadmap.md](roadmap.md).
+**Building or reviewing the platform? Start with [VISION.md](../VISION.md) and
+[ARCHITECTURE.md](../ARCHITECTURE.md)** (the ten foundational decisions) and [roadmap.md](roadmap.md).
 
 New to agentic systems? Read in this order:
 

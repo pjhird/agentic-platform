@@ -1,6 +1,6 @@
 # AWS architecture
 
-> The decisions behind this page are in [../architecture.md](../architecture.md) and ADRs
+> The decisions behind this page are in [ARCHITECTURE.md](../../ARCHITECTURE.md) and ADRs
 > 0005–0014. This page explains the AWS pieces in more depth.
 
 ## Today

@@ -1,6 +1,6 @@
 # Roadmap
 
-Phased per [architecture.md](architecture.md). Each item is about one session; use the named skill.
+Phased per [ARCHITECTURE.md](../ARCHITECTURE.md); the why is in [VISION.md](../VISION.md). Each item is about one session; use the named skill.
 
 ## Phase 0: foundation ✅
 - [x] Agent loop, tools with risk levels, three autonomy levels, workflow + orchestrator patterns

@@ -17,5 +17,5 @@
 | [0013](0013-cdk-python.md) | AWS CDK in Python | Accepted |
 | [0014](0014-local-development.md) | Local development in layers | Accepted |
 
-Summary of all decisions: [../architecture.md](../architecture.md).
+Summary of all decisions: [../../ARCHITECTURE.md](../../ARCHITECTURE.md).
 New ADR: copy [0000-template.md](0000-template.md) (or use the `write-adr` skill).
